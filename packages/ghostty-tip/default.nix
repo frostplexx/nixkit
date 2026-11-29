@@ -11,7 +11,7 @@ stdenvNoCC.mkDerivation (_finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/ghostty-org/ghostty/releases/download/tip/ghostty-macos-universal.zip";
-    hash = "sha256-mzhKSIaPEklQknGpGJ779E/t6udXIp5M26vTCf+YPkI=";
+    hash = "sha256-6pYJ90QuHMdI1ClMIomzllZxdpJHTDUPs72G6Ut6/fI=";
   };
 
   nativeBuildInputs = [unzip];
