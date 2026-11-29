@@ -9,16 +9,16 @@
 }:
 buildGo127Module rec {
   pname = "flate";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitHub {
     owner = "home-operations";
     repo = "flate";
     rev = "v${version}";
-    hash = "sha256-5RmeAjozWNSWkPI1KQRhUcVKYRrtArnr86pKBSFT4HU=";
+    hash = "sha256-PPGsnnIznY9i/g0BdW+rcqMLmCM6qgtRTIz8dU+v/OQ=";
   };
 
-  vendorHash = "sha256-8MwEycLWR5E6nC83Kwz8R3h6sMxj3+2pxnFGFZ3I4YA=";
+  vendorHash = "sha256-D9YXzrOkcdam4qG6uiYOoPMGHj1ZD08ST49OiguObkU=";
 
   subPackages = ["cmd/flate"];
 
