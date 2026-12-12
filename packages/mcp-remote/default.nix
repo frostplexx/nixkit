@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "mcp-remote";
-  version = "0.18.1";
+  version = "0.18.3";
 
   src = fetchFromGitHub {
     owner = "geelen";
     repo = "mcp-remote";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-zzNKlcIGB6UAnWAWcNVpnLzCj6vGKSusPi8W9JqUNBQ=";
+    hash = "sha256-pSz3jXMpZ6IvS/O53MqM1ktJ6QK9/Nm58p9+0C4fGOU=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     preFixup = ''
       rm -rf $storePath/v11/links
     '';
-    hash = "sha256-XnC8DHW+HT8FD/BFLnrJs6iBfRy3geauLhsBtx/XMMY=";
+    hash = "sha256-OJXBNP0ms9E+V8o3xFqruPYUf7I4belz4faYSliBvHE=";
   };
 
   nativeBuildInputs = [
