@@ -31,6 +31,7 @@
         podman-mac-helper = pkgs.callPackage ./podman-mac-helper {};
         ghostty-tip = pkgs.callPackage ./ghostty-tip {};
         mac-mouse-fix = pkgs.callPackage ./mac-mouse-fix {};
+        ldap-studio = pkgs.callPackage ./ldap-studio {};
       }
       else {}
     )
