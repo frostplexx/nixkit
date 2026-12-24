@@ -16,6 +16,6 @@ permissions:
 jobs:
   comment:
     # https://github.com/ojsef39/flake-review/blob/main/.github/workflows/flake-review-comment-reusable.yml
-    uses: ojsef39/flake-review/.github/workflows/flake-review-comment-reusable.yml@0.4.1
+    uses: ojsef39/flake-review/.github/workflows/flake-review-comment-reusable.yml@0.5.0
     with:
-      flake-review-ref: "0.4.1"
+      flake-review-ref: "0.5.0"
