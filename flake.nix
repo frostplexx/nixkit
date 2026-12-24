@@ -24,7 +24,7 @@
         unfreePkgs = import inputs.nixpkgs {
           inherit system;
           config.allowUnfreePredicate = pkg:
-            builtins.elem (inputs.nixpkgs.lib.getName pkg) [];
+            builtins.elem (inputs.nixpkgs.lib.getName pkg) ["rex-app"];
         };
 
         nixkitPackages = import ./packages {

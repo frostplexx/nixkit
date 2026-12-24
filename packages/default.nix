@@ -32,6 +32,7 @@
         ghostty-tip = pkgs.callPackage ./ghostty-tip {};
         mac-mouse-fix = pkgs.callPackage ./mac-mouse-fix {};
         ldap-studio = pkgs.callPackage ./ldap-studio {};
+        rex-app = pkgs.callPackage ./rex-app {};
       }
       else {}
     )
