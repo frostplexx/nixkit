@@ -7,6 +7,15 @@
     "postUpdateOptions": ["nixUpdateVendorHashes"]
   },
   "nixSubstituters": ["https://nixkit.cachix.org"],
+  "customDatasources": {
+    "rex-app": {
+      "defaultRegistryUrlTemplate": "https://dl.superlogical.com/public/rex-app/preview/appcast.xml",
+      "format": "plain",
+      "transformTemplates": [
+        "{\"releases\": releases[$contains(version, \"<enclosure url=\")].{\"version\": $match(version, /Rex-([0-9.]+-[0-9]+)\\.dmg/).groups[0]}}"
+      ]
+    }
+  },
   "customManagers": [
     {
       "customType": "regex",
