@@ -6,13 +6,13 @@
   renovate,
 }:
 renovate.overrideAttrs (finalAttrs: prev: {
-  version = "5.22.0";
+  version = "5.23.0";
 
   src = fetchFromGitHub {
     owner = "JHOFER-Cloud";
     repo = "renovate";
     rev = finalAttrs.version;
-    hash = "sha256-M9bARiKb0Zj7CFoOHmQ31LNE257UFgdukQRvuH3t0iU=";
+    hash = "sha256-nHEll1sJnXeqVUTSWHm7XIPrAgJhO2DTHkySi3HCjbY=";
   };
 
   pnpmDeps = fetchPnpmDeps {
