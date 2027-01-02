@@ -6,20 +6,20 @@
   renovate,
 }:
 renovate.overrideAttrs (finalAttrs: prev: {
-  version = "5.24.1";
+  version = "5.25.0";
 
   src = fetchFromGitHub {
     owner = "JHOFER-Cloud";
     repo = "renovate";
     rev = finalAttrs.version;
-    hash = "sha256-f8QK+cH9IeHc/utymh7ReduOG+k+XJYRuqsiljyI428=";
+    hash = "sha256-98pFqJYZLcOar5XMhZVdPp7mmFpXFX/Vn8vjUMG8BpE=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-kJZM4nwzq2T5AzDDjG7E1a6+98qEKtu0SJCy0lWlBzY=";
+    hash = "sha256-FD08TfQbgqow5TV2WVcJaS6pQZKVwYk03G4cYcSyVVk=";
   };
 
   passthru.updateScript = nix-update-script {extraArgs = ["--version-regex" "^(\\d+\\.\\d+\\.\\d+)$"];};
