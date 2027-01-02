@@ -22,6 +22,7 @@ python3Packages.buildPythonPackage rec {
     setuptools
     pip
     wheel
+    pyprojectVersionPatchHook
   ];
 
   passthru.updateScript = nix-update-script {extraArgs = ["--version-regex" "ndcli-([0-9]+\\.[0-9]+\\.[0-9]+)$"];};
