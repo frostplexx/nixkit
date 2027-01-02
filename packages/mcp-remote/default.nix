@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "mcp-remote";
-  version = "0.21.4";
+  version = "0.21.6";
 
   src = fetchFromGitHub {
     owner = "geelen";
     repo = "mcp-remote";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-4kPPbj/ZZUYGLgeCOKMYMp/6MPtYjDD3/Xmxg6xD+DM=";
+    hash = "sha256-qgvwYpO5uHsLJ87aqpu6XlSR4MlRfXL46tBjPQRzVCI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
