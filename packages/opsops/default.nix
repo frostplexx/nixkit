@@ -5,7 +5,7 @@
   pkg-config,
   openssl,
   sops,
-  libgit2,
+  libgit2_2,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage rec {
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
 
   buildInputs = [
     openssl
-    libgit2
+    libgit2_2
     sops
   ];
 
