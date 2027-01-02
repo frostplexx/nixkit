@@ -31,6 +31,9 @@ python3Packages.buildPythonPackage rec {
     python3Packages.dnspython
   ];
 
+  # upstream's Python project is named dimclient-cli, not ndcli
+  dontCheckPythonMetadata = true;
+
   postInstall = ''
         # Install bash completions
         mkdir -p $out/share/bash-completion/completions
