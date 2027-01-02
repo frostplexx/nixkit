@@ -44,13 +44,13 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "ldap-studio";
-    version = "1.3.0";
+    version = "1.4.0";
 
     src = fetchFromGitHub {
       owner = "dethdkn";
       repo = "ldap-studio";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-w6I9GeaS+QSAam/GYzWvq3v23P8gBJziX4gTHY8Q7x8=";
+      hash = "sha256-UzqPRlZOUkBxf4ZpcKu+HVxpnqdWdwdfmE2e+PQ33W8=";
     };
 
     __noChroot = true;
