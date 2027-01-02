@@ -3,44 +3,27 @@
   fetchFromGitHub,
   lib,
   libssh2,
-  libxcrypt,
+  libxcrypt-legacy,
   nix-update-script,
   openldap,
   openssl,
-  runCommand,
   stdenv,
   symlinkJoin,
-  writeShellScriptBin,
 }: let
-  # The Xcode project resolves every dependency with `brew --prefix <formula>`,
-  # so serve Homebrew-shaped prefixes (lib + include in one tree) from a fake brew.
-  kegs = {
-    openldap = symlinkJoin {
-      name = "keg-openldap";
-      paths = [openldap.out openldap.dev];
-    };
-    "openssl@3" = runCommand "keg-openssl3" {} ''
-      mkdir -p "$out/etc/openssl@3"
-      ln -s ${openssl.out}/lib ${openssl.dev}/include "$out/"
-      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt "$out/etc/openssl@3/cert.pem"
+  # Stands in for core/vendor, which upstream's scripts/fetch-libs.sh fills
+  # with Homebrew bottles.
+  vendor = symlinkJoin {
+    name = "ldap-studio-vendor";
+    paths = lib.concatMap (p: [(lib.getLib p) (lib.getDev p)]) [
+      openldap
+      libssh2
+      libxcrypt-legacy
+      openssl
+    ];
+    postBuild = ''
+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt "$out/cacert.pem"
     '';
-    libxcrypt = libxcrypt;
-    libssh2 = symlinkJoin {
-      name = "keg-libssh2";
-      paths = [libssh2.out libssh2.dev];
-    };
   };
-
-  brew = writeShellScriptBin "brew" ''
-    [ "$1" = "--prefix" ] || { echo "fake brew: only --prefix is supported" >&2; exit 1; }
-    case "$2" in
-    ${lib.concatStrings (lib.mapAttrsToList (n: k: ''
-        "${n}") echo ${k} ;;
-      '')
-      kegs)}
-      *) echo "fake brew: unknown formula $2" >&2; exit 1 ;;
-    esac
-  '';
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "ldap-studio";
@@ -58,9 +41,13 @@ in
     dontConfigure = true;
 
     postPatch = ''
-      substituteInPlace ldap-studio.xcodeproj/project.pbxproj \
-        --replace-fail /opt/homebrew/bin ${brew}/bin \
-        ${lib.concatStrings (lib.mapAttrsToList (n: k: "--replace-fail /opt/homebrew/opt/${n}/lib ${k}/lib ") kegs)}
+      ln -s ${vendor} core/vendor
+
+      # TODO: drop and use OpenSSL 4 once nixpkgs has openldap 2.7; 2.6 doesn't
+      # build against it, and this call doesn't exist in OpenSSL 3.
+      substituteInPlace core/src/connect.c \
+        --replace-fail 'X509_check_certificate_times(NULL, cert, NULL) != 1' \
+        'X509_cmp_current_time(X509_get0_notAfter(cert)) <= 0 || X509_cmp_current_time(X509_get0_notBefore(cert)) >= 0'
 
       # Updates come through nixkit, so drop the daily GitHub release prompt.
       substituteInPlace ldap-studio/ldap_studioApp.swift \
