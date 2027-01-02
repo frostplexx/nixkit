@@ -5,21 +5,21 @@
   pkg-config,
   openssl,
   sops,
-  libgit2,
+  libgit2_2,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage rec {
   pname = "opsops";
-  version = "1.4.0";
+  version = "1.4.1";
 
   src = fetchFromGitHub {
     owner = "frostplexx";
     repo = "opsops";
     rev = "v${version}";
-    sha256 = "sha256-h/raINBpUNs1e8j++p5nJkva/hp2oCutykwNpFtnPDo=";
+    sha256 = "sha256-dtTOVqfx3yj+4/FD9RTZvx3W4o9xz6pxwaOUSqjf4BY=";
   };
 
-  cargoHash = "sha256-iB9cOjrPOcCMj0n4tTQl/Gt64Xl2ZDIQy9fMYxXOkgQ=";
+  cargoHash = "sha256-NUoWbVor/x/F6Zhh0f5rezGKBY9/fshQHmQDsEZgcqU=";
 
   nativeBuildInputs = [
     pkg-config
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
 
   buildInputs = [
     openssl
-    libgit2
+    libgit2_2
     sops
   ];
 
